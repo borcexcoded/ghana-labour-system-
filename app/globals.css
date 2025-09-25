@@ -1,0 +1,299 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.99 0.005 106);
+  --foreground: oklch(0.15 0.02 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.02 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.02 240);
+
+  /* Updated primary colors to earth-green and yellow only */
+  --primary: oklch(0.42 0.18 145); /* Earth green */
+  --primary-foreground: oklch(0.98 0.01 106);
+  --secondary: oklch(0.96 0.01 106);
+  --secondary-foreground: oklch(0.15 0.02 240);
+  --muted: oklch(0.96 0.01 106);
+  --muted-foreground: oklch(0.55 0.02 240);
+  --accent: oklch(0.94 0.02 145);
+  --accent-foreground: oklch(0.15 0.02 240);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0.01 106);
+  --border: oklch(0.92 0.01 106);
+  --input: oklch(0.92 0.01 106);
+  --ring: oklch(0.42 0.18 145);
+
+  /* Updated chart colors to earth-green and yellow only */
+  --chart-1: oklch(0.42 0.18 145); /* Earth green */
+  --chart-2: oklch(0.75 0.15 85); /* Warm yellow */
+  --chart-3: oklch(0.38 0.2 140); /* Darker earth green */
+
+  --radius: 0.75rem;
+  --sidebar: oklch(0.99 0.005 106);
+  --sidebar-foreground: oklch(0.15 0.02 240);
+  --sidebar-primary: oklch(0.42 0.18 145);
+  --sidebar-primary-foreground: oklch(0.98 0.01 106);
+  --sidebar-accent: oklch(0.96 0.01 106);
+  --sidebar-accent-foreground: oklch(0.15 0.02 240);
+  --sidebar-border: oklch(0.92 0.01 106);
+  --sidebar-ring: oklch(0.42 0.18 145);
+
+  /* Updated section colors with earth-green and yellow theme */
+  --section-hero: oklch(1 0 0); /* Pure white background */
+  --section-dashboard: oklch(0.98 0.01 85); /* Light yellow tint */
+  --section-jobs: oklch(0.99 0.005 106); /* Clean white */
+  --section-footer: oklch(0.96 0.01 106); /* Light background */
+
+  /* Updated to earth-green and yellow only */
+  --earth-green: oklch(0.42 0.18 145); /* Earth green */
+  --warm-yellow: oklch(0.75 0.15 85); /* Warm yellow */
+  --dark-earth-green: oklch(0.38 0.2 140); /* Darker earth green */
+
+  /* New earth-tone colors to replace black */
+  --earth-tone-1: #223b05; /* Dark green */
+  --earth-tone-2: #1e3504; /* Darker green */
+  --earth-tone-3: #384e1d; /* Medium green */
+  --earth-tone-4: #4e341d; /* Brown-green */
+  --earth-tone-5: #351b04; /* Dark brown */
+}
+
+.dark {
+  --background: oklch(0.08 0.01 240);
+  --foreground: oklch(0.95 0.01 106);
+  --card: oklch(0.1 0.01 240);
+  --card-foreground: oklch(0.95 0.01 106);
+  --popover: oklch(0.1 0.01 240);
+  --popover-foreground: oklch(0.95 0.01 106);
+  --primary: oklch(0.55 0.18 152);
+  --primary-foreground: oklch(0.08 0.01 240);
+  --secondary: oklch(0.15 0.01 240);
+  --secondary-foreground: oklch(0.95 0.01 106);
+  --muted: oklch(0.15 0.01 240);
+  --muted-foreground: oklch(0.65 0.02 240);
+  --accent: oklch(0.18 0.02 152);
+  --accent-foreground: oklch(0.95 0.01 106);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.95 0.01 106);
+  --border: oklch(0.18 0.01 240);
+  --input: oklch(0.18 0.01 240);
+  --ring: oklch(0.55 0.18 152);
+  --chart-1: oklch(0.55 0.18 152);
+  --chart-2: oklch(0.7 0.15 200);
+  --chart-3: oklch(0.8 0.12 280);
+  --chart-4: oklch(0.65 0.2 45);
+  --chart-5: oklch(0.75 0.15 320);
+  --sidebar: oklch(0.08 0.01 240);
+  --sidebar-foreground: oklch(0.95 0.01 106);
+  --sidebar-primary: oklch(0.55 0.18 152);
+  --sidebar-primary-foreground: oklch(0.08 0.01 240);
+  --sidebar-accent: oklch(0.15 0.01 240);
+  --sidebar-accent-foreground: oklch(0.95 0.01 106);
+  --sidebar-border: oklch(0.18 0.01 240);
+  --sidebar-ring: oklch(0.55 0.18 152);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.shimmer-dark {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Section-specific background colors */
+.section-hero {
+  background: oklch(1 0 0); /* Pure white background */
+}
+
+.section-dashboard {
+  background: linear-gradient(180deg, oklch(0.98 0.01 85) 0%, oklch(0.96 0.01 85) 100%);
+}
+
+.section-jobs {
+  background: linear-gradient(180deg, oklch(0.99 0.005 106) 0%, oklch(0.97 0.01 106) 100%);
+}
+
+.section-footer {
+  /* Removed black background, using light gradient instead */
+  background: linear-gradient(135deg, oklch(0.96 0.01 106) 0%, oklch(0.94 0.02 152) 100%);
+}
+
+/* Enhanced button styles with better hover effects */
+.btn-rounded {
+  border-radius: 2rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-rounded:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Added smooth hover animations for better UX */
+.card-hover {
+  transition: all 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced typography with better font weights and spacing */
+.text-hero {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.text-section-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Ghana map styling */
+.ghana-map {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  transition: transform 0.3s ease;
+}
+
+.ghana-map:hover {
+  transform: scale(1.05);
+}
+
+/* Added Ghana flag accent colors */
+.earth-green {
+  color: var(--earth-green);
+}
+.warm-yellow {
+  color: var(--warm-yellow);
+}
+.dark-earth-green {
+  color: var(--dark-earth-green);
+}
+
+.bg-earth-green {
+  background-color: var(--earth-green);
+}
+.bg-warm-yellow {
+  background-color: var(--warm-yellow);
+}
+.bg-dark-earth-green {
+  background-color: var(--dark-earth-green);
+}
+
+/* Fixed view statistics button hover with proper contrast */
+.btn-view-stats {
+  background-color: transparent;
+  border: 2px solid var(--earth-green);
+  color: var(--earth-green);
+  transition: all 0.2s ease;
+}
+
+.btn-view-stats:hover {
+  background-color: var(--earth-green);
+  color: white;
+  border-color: var(--earth-green);
+}
+
+/* Added earth-tone color classes */
+.text-earth-tone-1 {
+  color: var(--earth-tone-1);
+}
+.text-earth-tone-2 {
+  color: var(--earth-tone-2);
+}
+.text-earth-tone-3 {
+  color: var(--earth-tone-3);
+}
+.text-earth-tone-4 {
+  color: var(--earth-tone-4);
+}
+.text-earth-tone-5 {
+  color: var(--earth-tone-5);
+}
+
+.bg-earth-tone-1 {
+  background-color: var(--earth-tone-1);
+}
+.bg-earth-tone-2 {
+  background-color: var(--earth-tone-2);
+}
+.bg-earth-tone-3 {
+  background-color: var(--earth-tone-3);
+}
+.bg-earth-tone-4 {
+  background-color: var(--earth-tone-4);
+}
+.bg-earth-tone-5 {
+  background-color: var(--earth-tone-5);
+}
